@@ -168,8 +168,10 @@ const eliminarShow = async (id) => {
         <h3>{{ show.nombre }}</h3>
         <p v-if="show.descripcion">{{ show.descripcion }}</p>
         <p v-else class="sin-desc">Sin descripción detallada.</p>
-        <button class="btn-trucos" @click="abrirSetlist(show)">🪄 Configurar Setlist</button>
-        <button class="btn-eliminar" @click="eliminarShow(show.id)">🗑️ Eliminar</button>
+        <div class="acciones-tarjeta">
+          <button class="btn-trucos" @click="abrirSetlist(show)">🪄 Configurar Setlist</button>
+          <button class="btn-eliminar" @click="eliminarShow(show.id)">🗑️ Eliminar</button>
+        </div>
       </div>
     </div>
 
@@ -207,8 +209,8 @@ const eliminarShow = async (id) => {
 </template>
 
 <style scoped>
-.vista-shows { max-width: 1000px; margin: 0 auto; padding: 1rem; }
-.header-acciones { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 2px solid #eee; padding-bottom: 1rem; }
+.vista-shows { max-width: 1000px; margin: 0 auto; }
+.header-acciones { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 2px solid #eee; padding-bottom: 1rem; }
 h1 { margin: 0; color: #2c3e50; }
 
 .btn-toggle { background-color: #9b59b6; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
@@ -216,12 +218,12 @@ h1 { margin: 0; color: #2c3e50; }
 
 .formulario-crear { background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; border: 1px solid #ddd; }
 .inputs-grid { display: flex; gap: 1rem; margin-bottom: 1rem; }
-input, textarea { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit;}
+input, textarea { width: 100%; font-size: 1rem; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit;}
 textarea { min-height: 80px; resize: vertical; margin-bottom: 1rem; }
 
 .btn-guardar { background-color: #42b983; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
 
-.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 1.5rem; }
 .tarjeta { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #eee; display: flex; flex-direction: column;}
 .tarjeta h3 { margin-top: 0; color: #2c3e50; margin-bottom: 0.5rem;}
 .tarjeta p { color: #555; flex-grow: 1;}
@@ -234,7 +236,7 @@ textarea { min-height: 80px; resize: vertical; margin-bottom: 1rem; }
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
 .setlist-modal { background: white; padding: 0; border-radius: 10px; width: 95%; max-width: 800px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
 .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; background: #2c3e50; color: white; }
-.modal-header h2 { margin: 0; font-size: 1.3rem; }
+.modal-header h2 { margin: 0; font-size: 1.3rem; overflow-wrap: anywhere; }
 .btn-cerrar { background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer; }
 
 .columnas-setlist { display: grid; grid-template-columns: 1fr 1fr; overflow-y: auto; }
@@ -278,5 +280,62 @@ textarea { min-height: 80px; resize: vertical; margin-bottom: 1rem; }
 .btn-trucos {
   margin-top: 0; /* Le sacamos el margin-top porque ahora lo maneja .acciones-tarjeta */
   flex-grow: 2; /* Para que el botón principal sea más ancho */
+}
+/* ==================================================== */
+/* ADAPTACIÓN PARA CELULARES (RESPONSIVE)               */
+/* ==================================================== */
+@media (max-width: 768px) {
+  h1 { font-size: 1.5rem; }
+  .btn-toggle, .btn-guardar { width: 100%; }
+  .formulario-crear { padding: 1rem; }
+
+  /* El modal ocupa casi toda la pantalla */
+  .modal-overlay { align-items: flex-end; }
+  .setlist-modal { width: 100%; max-height: 92vh; border-radius: 14px 14px 0 0; }
+  .modal-header { padding: 1rem; }
+  .modal-header h2 { font-size: 1.1rem; }
+  .columna { padding: 1rem; }
+
+  
+  /* 1. Las tarjetas de los shows: apilamos los botones principal y eliminar */
+  .acciones-tarjeta {
+    flex-direction: column;
+  }
+  
+  .btn-trucos, .btn-eliminar {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  /* 2. El Modal del Setlist: pasamos de 2 columnas a 1 sola */
+  .columnas-setlist {
+    grid-template-columns: 1fr;
+    overflow-y: auto; /* Dejamos que el modal entero haga scroll */
+  }
+
+  /* 3. Ajustamos las cajas internas de "Rutina" y "Catálogo" */
+  .columna {
+    height: auto; /* Sacamos el alto fijo para que se estiren según el contenido */
+    max-height: 250px; /* Le ponemos un tope para que no sea infinito */
+    border-right: none;
+    border-bottom: 2px solid #ddd;
+  }
+
+  /* Le sacamos la línea separadora a la última caja */
+  .columna.catalogo {
+    border-bottom: none;
+  }
+
+  /* 4. Arreglamos los botones de Agregar/Quitar para que no pisen el texto */
+  .item-truco {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+
+  .btn-agregar, .btn-quitar {
+    width: 100%;
+    padding: 0.6rem;
+  }
 }
 </style>

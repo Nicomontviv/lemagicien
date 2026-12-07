@@ -179,8 +179,8 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.vista-trucos { max-width: 1000px; margin: 0 auto; padding: 1rem; position: relative; }
-.header-acciones { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; border-bottom: 2px solid #eee; padding-bottom: 1rem; }
+.vista-trucos { max-width: 1000px; margin: 0 auto; position: relative; }
+.header-acciones { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 2px solid #eee; padding-bottom: 1rem; }
 h1 { margin: 0; color: #2c3e50; }
 
 .btn-toggle { background-color: #3498db; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
@@ -188,8 +188,8 @@ h1 { margin: 0; color: #2c3e50; }
 
 /* Formularios */
 .formulario-crear { background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; border: 1px solid #ddd; }
-.inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-input, textarea { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit;}
+.inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1rem; margin-bottom: 1rem; }
+input, textarea { width: 100%; font-size: 1rem; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit;}
 textarea { min-height: 80px; resize: vertical; margin-bottom: 1rem; }
 
 .btn-guardar { background-color: #42b983; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
@@ -197,13 +197,13 @@ textarea { min-height: 80px; resize: vertical; margin-bottom: 1rem; }
 .btn-cancelar { background-color: #95a5a6; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 6px; cursor: pointer; font-weight: bold; margin-right: 1rem;}
 
 /* Grilla y Tarjetas */
-.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); gap: 1.5rem; }
 .tarjeta { background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); border: 1px solid #eee; display: flex; flex-direction: column; }
 .tarjeta-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
-.tarjeta h3 { margin: 0; color: #2c3e50; font-size: 1.2rem; flex: 1;}
+.tarjeta h3 { margin: 0; color: #2c3e50; font-size: 1.2rem; flex: 1; overflow-wrap: anywhere; }
 
 .acciones { display: flex; gap: 0.5rem; }
-.btn-icon { background: none; border: none; cursor: pointer; font-size: 1.2rem; padding: 0.2rem; border-radius: 4px; transition: background 0.2s;}
+.btn-icon { background: none; border: none; cursor: pointer; font-size: 1.2rem; padding: 0.4rem; min-width: 40px; min-height: 40px; border-radius: 4px; transition: background 0.2s;}
 .btn-icon:hover { background: #f1f2f6; }
 .btn-icon.delete:hover { background: #ffeaa7; }
 
@@ -213,7 +213,22 @@ textarea { min-height: 80px; resize: vertical; margin-bottom: 1rem; }
 
 /* Modal Edición */
 .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; }
-.modal-content { background: white; padding: 2rem; border-radius: 10px; width: 90%; max-width: 600px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+.modal-content { background: white; padding: 2rem; border-radius: 10px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
 .modal-content h3 { margin-top: 0; color: #2c3e50; margin-bottom: 1.5rem; }
 .modal-acciones { display: flex; justify-content: flex-end; margin-top: 1rem; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  h1 { font-size: 1.5rem; }
+  .btn-toggle { width: 100%; }
+  .formulario-crear { padding: 1rem; }
+  .tarjeta { padding: 1.1rem; }
+
+  /* El modal de edición sube desde abajo y ocupa el ancho completo */
+  .modal-overlay { align-items: flex-end; }
+  .modal-content { width: 100%; padding: 1.25rem; border-radius: 14px 14px 0 0; }
+  .modal-acciones { flex-direction: column-reverse; gap: 0.5rem; }
+  .modal-acciones button { width: 100%; margin-right: 0; }
+  .formulario-crear .btn-guardar { width: 100%; }
+}
 </style>

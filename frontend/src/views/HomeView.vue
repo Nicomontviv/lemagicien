@@ -51,7 +51,7 @@ import { RouterLink } from 'vue-router'
 
 .grilla-opciones {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
   gap: 2rem;
   padding: 0 1rem;
 }
@@ -91,5 +91,17 @@ import { RouterLink } from 'vue-router'
   margin: 0;
   color: #777;
   font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .dashboard { padding: 0.5rem 0; }
+  .cabecera-bienvenida h1 { font-size: 1.75rem; }
+  .cabecera-bienvenida p { font-size: 1rem; margin-bottom: 1.5rem; }
+  .grilla-opciones { gap: 1rem; padding: 0; }
+  /* En el celular las tarjetas son filas compactas: ícono a la izquierda, texto a la derecha */
+  .tarjeta-opcion { flex-direction: row; justify-content: flex-start; text-align: left; gap: 1rem; padding: 1.25rem; }
+  .tarjeta-opcion:hover { transform: none; }
+  .icono { font-size: 2.5rem; margin-bottom: 0; }
+  .tarjeta-opcion h2 { font-size: 1.25rem; margin-bottom: 0.2rem; }
 }
 </style>

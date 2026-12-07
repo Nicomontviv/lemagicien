@@ -117,6 +117,7 @@ input {
   border-radius: 6px;
   box-sizing: border-box;
   font-family: 'Roboto', sans-serif;
+  font-size: 1rem;
 }
 
 .btn-login {
@@ -130,6 +131,11 @@ input {
   cursor: pointer;
   margin-top: 1rem;
   transition: background 0.3s;
+}
+
+@media (max-width: 480px) {
+  .login-wrapper { min-height: 70vh; align-items: flex-start; padding-top: 1rem; }
+  .login-card { padding: 1.75rem 1.25rem; max-width: none; }
 }
 
 .btn-login:hover:not(:disabled) { background-color: #3aa876; }

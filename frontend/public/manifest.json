@@ -1,0 +1,18 @@
+{
+  "short_name": "Le Magicien",
+  "name": "Le Magicien - Gestión de Espectáculos",
+  "description": "Panel de gestión de rutinas, trucos y eventos para magos profesionales.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f4f9",
+  "theme_color": "#2c3e50",
+  "icons": [
+    {
+      "src": "/galera-app.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

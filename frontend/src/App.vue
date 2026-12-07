@@ -17,8 +17,11 @@ const cerrarSesion = () => {
   <header class="navbar">
     <RouterLink to="/" class="logo">🎩 Le Magicien</RouterLink>
     
-    <nav v-if="route.name !== 'login' && route.name !== 'registro'">
-      <button @click="cerrarSesion" class="btn-logout">Cerrar Sesión</button>
+    <nav v-if="route.name !== 'login' && route.name !== 'registro'" class="nav-principal">
+      <RouterLink to="/eventos">Eventos</RouterLink>
+      <RouterLink to="/shows">Shows</RouterLink>
+      <RouterLink to="/trucos">Trucos</RouterLink>
+      <button @click="cerrarSesion" class="btn-logout">Salir</button>
     </nav>
   </header>
 
@@ -29,6 +32,10 @@ const cerrarSesion = () => {
 
 <style>
 /* Estilos globales básicos */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
 body {
   margin: 0;
   /* Aplicamos Roboto a todo el proyecto */
@@ -43,6 +50,17 @@ body {
   display: flex;
   justify-content: space-between; /* Esto empuja el logo a la izq y el nav a la der */
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  position: sticky;
+  top: 0;
+  z-index: 500;
+}
+
+.nav-principal {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 .navbar .logo {
@@ -55,8 +73,8 @@ body {
 nav a {
   color: #42b983;
   text-decoration: none;
-  margin-left: 1.5rem;
   font-weight: bold;
+  padding: 0.25rem 0;
 }
 
 nav a.router-link-exact-active {
@@ -85,5 +103,24 @@ nav a.router-link-exact-active {
   padding: 2rem;
   max-width: 1000px;
   margin: 0 auto;
+}
+
+/* Evita el zoom automático de iOS al tocar un campo (necesita 16px o más) */
+input, select, textarea { font-size: 16px; max-width: 100%; }
+
+img { max-width: 100%; height: auto; }
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+  .navbar { padding: 0.75rem 1rem; }
+  .navbar .logo { font-size: 1.25rem; }
+  .contenedor-principal { padding: 1.25rem 1rem; }
+}
+
+@media (max-width: 480px) {
+  /* El menú pasa a un segundo renglón ocupando todo el ancho */
+  .nav-principal { width: 100%; justify-content: space-between; gap: 0.5rem; }
+  .btn-logout { padding: 5px 10px; }
+  .contenedor-principal { padding: 1rem 0.75rem; }
 }
 </style>

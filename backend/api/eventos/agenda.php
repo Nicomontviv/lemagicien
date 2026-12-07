@@ -37,11 +37,19 @@ if ($id) {
 }
 
 // Si no hay ID, devolvemos toda la agenda ordenada cronológicamente
-$query = "SELECT e.id, e.fecha, e.hora, e.cliente, e.estado, s.nombre as show_nombre 
+// Si llega usuario_id, devolvemos solo los eventos de ese usuario
+$usuario_id = isset($_GET['usuario_id']) ? (int)$_GET['usuario_id'] : 0;
+$filtro = $usuario_id > 0 ? "WHERE e.usuario_id = :usuario_id" : "";
+
+$query = "SELECT e.id, e.fecha, e.hora, e.cliente, e.estado, e.monto, e.direccion, s.nombre as show_nombre 
           FROM eventos e 
           JOIN shows s ON e.show_id = s.id 
+          $filtro
           ORDER BY e.fecha ASC, e.hora ASC";
 $stmt = $db->prepare($query);
+if ($usuario_id > 0) {
+    $stmt->bindParam(":usuario_id", $usuario_id);
+}
 $stmt->execute();
 
 if ($stmt->rowCount() > 0) {
